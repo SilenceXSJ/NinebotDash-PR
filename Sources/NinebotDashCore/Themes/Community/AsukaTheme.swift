@@ -1132,62 +1132,78 @@ private func asukaBlink(_ now: Double) -> Double {
     return smoothstep(elapsed / 0.105) * (1.0 - smoothstep((elapsed - release) / 0.16))
 }
 
-// The signed span follows each eye from its outer corner towards the nose.
-// Both lids meet on the same curve. The iris keeps its shape behind the aperture.
-private func asukaLids(_ opening: DashPath, _ lashes: DashPath, _ crease: DashPath, _ blink: Double,
-                       _ x: Double, _ y: Double, _ span: Double, _ slant: Double) {
-    let innerX = x + span
-    let midX = x + span * 0.46
-    let outerY = y + blink * 7.4
-    let innerY = y + slant + blink * 4.2
-    let upperY = y + slant * 0.46 + dLerp(-30.0, 16.0, blink)
-    let lowerY = y + slant * 0.46 + dLerp(37.0, 16.0, blink)
-    opening.moveTo(x, outerY)
-    opening.quadTo(midX, upperY, innerX, innerY)
-    opening.quadTo(midX, lowerY, x, outerY)
-    opening.close()
-
-    lashes.moveTo(x - span * 0.055, outerY + 0.35)
-    lashes.quadTo(x + span * 0.05, outerY - 1.0, x + span * 0.08, outerY - 2.1)
-    lashes.quadTo(midX, upperY - 3.7, innerX, innerY - 0.55)
-    lashes.quadTo(midX, upperY + 3.8, x + span * 0.07, outerY + 1.4)
-    lashes.close()
-    crease.moveTo(x + span * 0.26, outerY - 5.5)
-    crease.quadTo(midX, upperY - 5.0, innerX - span * 0.07, innerY - 4.0)
+// The portrait faces the viewer, so her right eye is the one at smaller x.
+// Follow the old lashes up to the fringe when painting skin over the open eye.
+private func asukaRightEyeSocket() -> DashPath {
+    let path = DashPath()
+    path.moveTo(211.5, 176.0)
+    path.quadTo(214.6, 177.0, 217.4, 175.4)
+    path.quadTo(224.7, 164.5, 234.4, 165.5)
+    path.quadTo(244.8, 165.8, 256.9, 179.3)
+    path.quadTo(251.8, 199.1, 237.5, 198.0)
+    path.quadTo(226.6, 198.5, 211.4, 181.2)
+    path.close()
+    return path
 }
 
-private func asukaPaintOpenEyes(_ c: DashCanvas) {
+private let asukaRightSocket = asukaRightEyeSocket()
+
+private func asukaDrawEyes(_ c: DashCanvas, _ now: Double) {
     let compact = c.screen.id == "4.3inch"
     for eye in asukaEyes {
         c.fillPath(path: eye.path, color: compact ? eye.compactColor : eye.color)
     }
-}
 
-private func asukaDrawEyes(_ c: DashCanvas, _ now: Double) {
-    let blink = asukaBlink(now)
-    if blink < 0.001 {
-        asukaPaintOpenEyes(c)
+    let wink = asukaBlink(now)
+    if wink <= 0.0 {
         return
     }
-    let opening = DashPath()
-    let lashes = DashPath()
-    let crease = DashPath()
-    asukaLids(opening, lashes, crease, blink, 214.8, 179.6, 40.0, -1.0)
-    asukaLids(opening, lashes, crease, blink, 342.7, 160.3, -44.0, 8.0)
+    let outerX = dLerp(211.0, 217.0, wink)
+    let outerY = dLerp(179.7, 187.5, wink)
+    let bendY = dLerp(163.0, 179.4, wink)
+    let crestY = dLerp(164.0, 179.5, wink)
+    let innerBendY = dLerp(172.0, 183.0, wink)
+    let tipY = dLerp(178.0, 181.0, wink)
 
-    // The first pigment is the traced silhouette of both eyes, including the sclera.
-    let sockets = asukaEyes[0].path
-    let skin = rgba(252.0, 215.0, 197.0)
-    c.strokePath(path: sockets, color: skin, lineWidth: 3.4, join: DashLineJoin.round)
-    c.fillPath(path: sockets, color: skin)
-    if blink < 0.999 {
-        c.save()
-        c.clipPath(path: opening)
-        asukaPaintOpenEyes(c)
-        c.restore()
-    }
-    c.strokePath(path: crease, color: rgba(142.0, 79.0, 71.0, 0.45 * blink), lineWidth: 1.15, cap: DashLineCap.round)
-    c.fillPath(path: lashes, color: rgba(32.0, 18.0, 21.0))
+    let lid = DashPath()
+    lid.moveTo(outerX, outerY)
+    lid.quadTo(225.0, bendY, 234.5, crestY)
+    lid.quadTo(241.0, crestY, 248.5, innerBendY)
+    lid.quadTo(251.0, innerBendY + wink, 254.7, tipY)
+
+    // Cut the visible aperture out of the skin. Its lower edge rises to
+    // meet the upper lid, leaving the original iris stationary underneath.
+    let eyeBounds = DashRect(x: 205.0, y: 157.0, width: 56.0, height: 48.0)
+    let opening = 1.0 - wink
+    let cover = DashPath()
+    cover.addRect(eyeBounds)
+    cover.addPath(lid)
+    cover.quadTo(251.0, innerBendY + wink + 22.0 * opening, 248.5, innerBendY + 24.0 * opening)
+    cover.quadTo(241.0, crestY + 36.0 * opening, 234.5, crestY + 34.0 * opening)
+    cover.quadTo(225.0, bendY + 35.0 * opening, outerX, outerY)
+    cover.close()
+    let ink = smoothstep(wink * 4.0)
+    c.save()
+    c.clipPath(path: asukaRightSocket)
+    c.clipPath(path: cover, evenOdd: true)
+    // Continue the diagonal cheek shadow across the outer corner as the lid closes.
+    c.fillLinearGradient(rect: eyeBounds, x1: 212.0, y1: 177.0, x2: 214.4, y2: 176.4,
+                         colors: [rgba(210.0, 144.0, 133.0, ink), rgba(253.0, 214.0, 196.0, ink)])
+    c.restore()
+
+    // A tapered arch and two short lashes at the outer corner give the wink its shape.
+    let lash = DashPath()
+    lash.addPath(lid)
+    lash.quadTo(251.4, innerBendY - 0.6, 248.7, innerBendY - 2.9)
+    lash.quadTo(241.5, crestY - 3.8, 234.2, crestY - 3.9)
+    lash.quadTo(225.5, bendY - 4.2, outerX - 0.6, outerY - 2.1)
+    lash.quadTo(outerX - 3.1, outerY - 1.7, outerX - 7.3, outerY - 3.7)
+    lash.quadTo(outerX - 5.3, outerY - 1.1, outerX - 2.5, outerY)
+    lash.lineTo(outerX - 3.0, outerY + 5.1)
+    lash.lineTo(outerX - 0.5, outerY + 2.1)
+    lash.lineTo(outerX - 0.9, outerY + 4.0)
+    lash.close()
+    c.fillPath(path: lash, color: rgba(26.0, 15.0, 18.0, ink))
 }
 
 private func asukaPilotBreath(_ now: Double) -> Double {
