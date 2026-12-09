@@ -289,7 +289,7 @@ public enum DashboardTheme: String, CaseIterable, Codable, Sendable, Identifiabl
         case .claudeNoble: return "傲娇大小姐"
         case .papaya720: return "McLaren 720S"
         case .outProud: return "OUT & PROUD"
-        case .asukaSync: return "EVA主题"
+        case .asukaSync: return "EVA"
         }
     }
 
@@ -398,7 +398,7 @@ public enum DashboardTheme: String, CaseIterable, Codable, Sendable, Identifiabl
         case .claudeNoble: return "二次元暖橘贵族大小姐三挡滑动变阻器动态座舱：随车速（0-25 / 25-50 / 50+ km/h 或峰值满把）由叉腰傲娇大小姐丝滑蜕变为手挽金纹圣典浅笑淑女与白金头纱执黄金太阳权杖大圣女，联动色温升温与三挡变阻器游标条。"
         case .papaya720: return "A silver open dial frames speed and a papaya virtual gear. Live watts drive the needle in 1,000 W ranges. The side wings show trip and tyre telemetry and make room for navigation."
         case .outProud: return "灵感源于多元文化与自由表达。以六色光谱、锐利的几何构成和竞速数字字体，融合高对比度遥测布局与专属动态特效，让每一次骑行都拥有鲜明的个性色彩。"
-        case .asukaSync: return "A/E 档由绫波零驾驶零号机助力与节能巡航，D 档保留经典红服明日香的单姿态、呼吸与眨眼。S 档切入碇真嗣的运动座舱，X1 唤醒初号机，X2 进入暴走贰号机。六种目标档转场随实车档位触发，P 档暂用 D 档画面。"
+        case .asukaSync: return "A/E 档由绫波零驾驶零号机助力与节能巡航，D 档保留经典红服明日香的单姿态、呼吸与双眼同步眨动。S 档切入碇真嗣的运动座舱，X1 唤醒初号机，X2 进入暴走贰号机。六种目标档转场随实车档位触发，P 档暂用 D 档画面。"
         }
     }
 

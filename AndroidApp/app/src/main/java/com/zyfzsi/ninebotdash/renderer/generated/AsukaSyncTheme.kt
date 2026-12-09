@@ -29,10 +29,10 @@ import com.zyfzsi.ninebotdash.renderer.*
 // kotlinCase: ASUKA_SYNC
 // tier: community
 // order: 1170
-// name: EVA主题
+// name: EVA
 // shortTag: EVA六档同步
 // subtitle: 绫波零、明日香与碇真嗣 · 初号机与贰号机接战
-// description: A/E 档由绫波零驾驶零号机助力与节能巡航，D 档保留经典红服明日香的单姿态、呼吸与眨眼。S 档切入碇真嗣的运动座舱，X1 唤醒初号机，X2 进入暴走贰号机。六种目标档转场随实车档位触发，P 档暂用 D 档画面。
+// description: A/E 档由绫波零驾驶零号机助力与节能巡航，D 档保留经典红服明日香的单姿态、呼吸与双眼同步眨动。S 档切入碇真嗣的运动座舱，X1 唤醒初号机，X2 进入暴走贰号机。六种目标档转场随实车档位触发，P 档暂用 D 档画面。
 // author: SilenceXSJ
 // authorUrl: https://github.com/SilenceXSJ
 // appearance: dark
