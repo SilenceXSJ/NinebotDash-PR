@@ -2653,6 +2653,105 @@ private func asukaSyncWheel(_ c: DashCanvas, _ m: DashScaleMetrics, _ label: Str
     return end + mWx(m, 12.0)
 }
 
+// Fixed 24-unit artwork, shared by all six stages at their native footer size.
+private func asukaSyncWeatherPath(_ kind: String) -> DashPath {
+    let p = DashPath()
+    if kind == "晴" {
+        p.addRoundedRect(DashRect(x: -4.3, y: -4.3, width: 8.6, height: 8.6), 4.3)
+        for i in 0..<8 {
+            let a = toDouble(i) * DASH_PI / 4.0
+            p.moveTo(7.4 * dCos(a), 7.4 * dSin(a))
+            p.lineTo(10.0 * dCos(a), 10.0 * dSin(a))
+        }
+    } else if kind == "风" {
+        p.moveTo(-9.5, -2.0)
+        p.lineTo(2.0, -2.0)
+        p.quadTo(11.0, -2.0, 7.0, -7.0)
+        p.quadTo(4.0, -10.0, 2.0, -6.4)
+        p.moveTo(-7.0, 2.5)
+        p.lineTo(4.0, 2.5)
+        p.quadTo(11.0, 2.5, 7.0, 7.0)
+        p.quadTo(5.0, 9.0, 3.0, 7.0)
+    } else if kind == "气温" {
+        p.moveTo(-2.5, 1.5)
+        p.lineTo(-2.5, -6.5)
+        p.quadTo(-2.5, -11.0, 1.2, -9.0)
+        p.quadTo(2.5, -8.2, 2.5, -6.5)
+        p.lineTo(2.5, 1.5)
+        p.quadTo(8.0, 9.5, 0.0, 9.5)
+        p.quadTo(-8.0, 9.5, -2.5, 1.5)
+        p.close()
+        p.moveTo(0.0, -2.0)
+        p.lineTo(0.0, 5.5)
+    } else {
+        let base = (kind == "阴" || kind == "多云") ? 5.5 : 1.5
+        p.moveTo(-5.8, base)
+        p.quadTo(-12.0, base - 0.2, -9.0, base - 5.0)
+        p.quadTo(-7.8, base - 7.0, -5.2, base - 6.2)
+        p.quadTo(-2.5, base - 13.8, 3.0, base - 10.0)
+        p.quadTo(5.0, base - 8.6, 5.1, base - 6.3)
+        p.quadTo(10.0, base - 6.5, 10.0, base - 2.8)
+        p.quadTo(9.8, base, 6.1, base)
+        p.close()
+        if kind == "多云" {
+            p.moveTo(2.8, -6.7)
+            p.quadTo(8.0, -12.2, 10.0, -5.4)
+        } else if kind == "雷" {
+            p.moveTo(1.7, 3.2)
+            p.lineTo(-2.5, 6.8)
+            p.lineTo(1.1, 6.8)
+            p.lineTo(-1.8, 10.2)
+        } else if kind == "雪" {
+            for i in 0..<3 {
+                let a = DASH_PI * (0.5 + toDouble(i) / 3.0)
+                p.moveTo(-3.4 * dCos(a), 7.0 - 3.4 * dSin(a))
+                p.lineTo(3.4 * dCos(a), 7.0 + 3.4 * dSin(a))
+            }
+        } else if kind == "雨" {
+            for i in 0..<3 {
+                let x = -4.5 + 5.0 * toDouble(i)
+                p.moveTo(x, 4.5)
+                p.lineTo(x - 2.0, 8.8)
+            }
+        } else if kind == "雾" {
+            p.moveTo(-7.8, 5.0)
+            p.lineTo(5.3, 5.0)
+            p.moveTo(-4.7, 9.0)
+            p.lineTo(8.3, 9.0)
+        }
+    }
+    return p
+}
+
+private struct AsukaWeatherGlyph {
+    let terms: [String]
+    let path: DashPath
+}
+
+// Match compound Amap conditions in precipitation order, e.g. 雷阵雨 and 雨夹雪.
+private let asukaSyncWeatherGlyphs = [
+    AsukaWeatherGlyph(terms: ["雷"], path: asukaSyncWeatherPath("雷")),
+    AsukaWeatherGlyph(terms: ["雪", "冰雹", "冰粒"], path: asukaSyncWeatherPath("雪")),
+    AsukaWeatherGlyph(terms: ["雨"], path: asukaSyncWeatherPath("雨")),
+    AsukaWeatherGlyph(terms: ["雾", "霾", "沙", "尘"], path: asukaSyncWeatherPath("雾")),
+    AsukaWeatherGlyph(terms: ["多云", "少云", "晴间云"], path: asukaSyncWeatherPath("多云")),
+    AsukaWeatherGlyph(terms: ["阴", "云"], path: asukaSyncWeatherPath("阴")),
+    AsukaWeatherGlyph(terms: ["晴"], path: asukaSyncWeatherPath("晴")),
+    AsukaWeatherGlyph(terms: ["风", "飓", "龙卷"], path: asukaSyncWeatherPath("风"))
+]
+private let asukaSyncThermometer = asukaSyncWeatherPath("气温")
+
+func asukaSyncWeatherIcon(_ condition: String) -> DashPath {
+    for glyph in asukaSyncWeatherGlyphs {
+        for term in glyph.terms {
+            if condition.contains(term) {
+                return glyph.path
+            }
+        }
+    }
+    return asukaSyncThermometer
+}
+
 private func asukaSyncFooter(_ c: DashCanvas, _ f: AsukaSyncFrame, _ g: AsukaStagePalette) {
     let ctx = f.ctx
     let m = ctx.metrics
@@ -2723,21 +2822,31 @@ private func asukaSyncFooter(_ c: DashCanvas, _ f: AsukaSyncFrame, _ g: AsukaSta
     var statusY = y
     let weather = ctx.s.weather
     if weather.hasData {
-        var reading = weather.conditionText
+        var temperature = ""
         if let degrees = weather.temperatureC {
-            let condition = reading.isEmpty ? "气温" : reading
-            reading = "\(condition) \(fmt0(degrees))°C"
+            temperature = "\(fmt0(degrees))°C"
         }
-        let units = toDouble(iMax(1, strLen(reading)))
+        let units = temperature.isEmpty ? 1.20 : 1.43 + 0.72 * toDouble(strLen(temperature))
         let weatherPt = dMin(mSp(m, 21.0), h * 0.44)
         let gap = mWx(m, 10.0)
+        var start = x + gap
+        var weatherY = y
+        var size = weatherPt
         if room >= weatherPt * units + statusPt * statusUnits + 2.0 * gap {
             c.drawLine(x1: x, y1: y - mHy(m, 10.0), x2: x, y2: y + mHy(m, 10.0), color: divider, width: mLine(m, 1.5))
-            asukaSyncLabel(c, reading, x + gap, y, weatherPt, g.coreWhite)
         } else {
-            // A native card or a long condition can shrink the free span after the tires.
-            asukaSyncLabel(c, reading, right, top + h * 0.32, dMin(weatherPt, room / units), g.coreWhite, DashTextAlign.right)
+            size = dMin(weatherPt, room / units)
+            start = right - size * units
+            weatherY = top + h * 0.32
             statusY = top + h * 0.75
+        }
+        c.save()
+        c.translate(dx: start + size * 0.60, dy: weatherY)
+        c.scale(sx: size / 20.0, sy: size / 20.0)
+        c.strokePath(path: asukaSyncWeatherIcon(weather.conditionText), color: g.coreWhite, lineWidth: 2.1, cap: DashLineCap.round, join: DashLineJoin.round)
+        c.restore()
+        if !temperature.isEmpty {
+            asukaSyncLabel(c, temperature, start + size * 1.43, weatherY, size, g.coreWhite)
         }
     }
     asukaSyncLabel(c, g.footerStatus, right, statusY, statusPt, g.secondary, DashTextAlign.right)
