@@ -325,7 +325,7 @@ public enum DashboardTheme: String, CaseIterable, Codable, Sendable, Identifiabl
         case .claudeNoble: return "暖橘贵族风"
         case .papaya720: return "720S"
         case .outProud: return "多彩竞速"
-        case .asukaSync: return "EVA六档同步"
+        case .asukaSync: return "六档座舱"
         }
     }
 
