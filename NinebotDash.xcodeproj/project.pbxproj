@@ -146,6 +146,7 @@
 		EF4CB422E45DCA5B219597E9 /* asukasync_stage_s_torso.png in Resources */ = {isa = PBXBuildFile; fileRef = 482E2EC7B03DBAA27D7996BE /* asukasync_stage_s_torso.png */; };
 		E94C7B54671F0BC556685235 /* asukasync_stage_x1.png in Resources */ = {isa = PBXBuildFile; fileRef = 0B5E4C6F6F45C8B2321EBCFB /* asukasync_stage_x1.png */; };
 		E5B02B5DEE60A573ABCDF0F7 /* asukasync_stage_x1_head.png in Resources */ = {isa = PBXBuildFile; fileRef = 7E55FDFE2356E20418A9214B /* asukasync_stage_x1_head.png */; };
+		3591AD32F89483051F9D2D23 /* asukasync_stage_x1_head_gaze.png in Resources */ = {isa = PBXBuildFile; fileRef = FCCD80F9A7B529CCCC7B8F02 /* asukasync_stage_x1_head_gaze.png */; };
 		3245A8E6FDE4809FF9D20FF8 /* asukasync_stage_x1_jaw.png in Resources */ = {isa = PBXBuildFile; fileRef = CB253A45E2019C2FD490FCF0 /* asukasync_stage_x1_jaw.png */; };
 		317E7BAC70B7206239A0B15E /* asukasync_stage_x2.png in Resources */ = {isa = PBXBuildFile; fileRef = 5DD83A4C094E9B57FFF856B6 /* asukasync_stage_x2.png */; };
 		C2D19F13EED2D7A3447651AD /* bf2_ahoge.png in Resources */ = {isa = PBXBuildFile; fileRef = CE16B218303562246D0AB9AF /* bf2_ahoge.png */; };
@@ -397,6 +398,7 @@
 		482E2EC7B03DBAA27D7996BE /* asukasync_stage_s_torso.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_s_torso.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_s_torso.png"; sourceTree = "<group>"; };
 		0B5E4C6F6F45C8B2321EBCFB /* asukasync_stage_x1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_x1.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_x1.png"; sourceTree = "<group>"; };
 		7E55FDFE2356E20418A9214B /* asukasync_stage_x1_head.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_x1_head.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_x1_head.png"; sourceTree = "<group>"; };
+		FCCD80F9A7B529CCCC7B8F02 /* asukasync_stage_x1_head_gaze.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_x1_head_gaze.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_x1_head_gaze.png"; sourceTree = "<group>"; };
 		CB253A45E2019C2FD490FCF0 /* asukasync_stage_x1_jaw.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_x1_jaw.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_x1_jaw.png"; sourceTree = "<group>"; };
 		5DD83A4C094E9B57FFF856B6 /* asukasync_stage_x2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_x2.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_x2.png"; sourceTree = "<group>"; };
 		CE16B218303562246D0AB9AF /* bf2_ahoge.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "bf2_ahoge.png"; path = "Sources/NinebotDashCore/Resources/BigFish/bf2_ahoge.png"; sourceTree = "<group>"; };
@@ -651,6 +653,7 @@
 				482E2EC7B03DBAA27D7996BE /* asukasync_stage_s_torso.png */,
 				0B5E4C6F6F45C8B2321EBCFB /* asukasync_stage_x1.png */,
 				7E55FDFE2356E20418A9214B /* asukasync_stage_x1_head.png */,
+				FCCD80F9A7B529CCCC7B8F02 /* asukasync_stage_x1_head_gaze.png */,
 				CB253A45E2019C2FD490FCF0 /* asukasync_stage_x1_jaw.png */,
 				5DD83A4C094E9B57FFF856B6 /* asukasync_stage_x2.png */,
 				CE16B218303562246D0AB9AF /* bf2_ahoge.png */,
@@ -871,6 +874,7 @@
 				EF4CB422E45DCA5B219597E9 /* asukasync_stage_s_torso.png in Resources */,
 				E94C7B54671F0BC556685235 /* asukasync_stage_x1.png in Resources */,
 				E5B02B5DEE60A573ABCDF0F7 /* asukasync_stage_x1_head.png in Resources */,
+				3591AD32F89483051F9D2D23 /* asukasync_stage_x1_head_gaze.png in Resources */,
 				3245A8E6FDE4809FF9D20FF8 /* asukasync_stage_x1_jaw.png in Resources */,
 				317E7BAC70B7206239A0B15E /* asukasync_stage_x2.png in Resources */,
 				C2D19F13EED2D7A3447651AD /* bf2_ahoge.png in Resources */,
