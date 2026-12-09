@@ -70,6 +70,7 @@
 		6CA53A5F777BFFDD3840E439 /* ApexDialTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DC62A2C5B198036F9015E19 /* ApexDialTheme.swift */; };
 		443B05DDA110D31961EA96BB /* AuroraChordTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C528A72D23F86217ED5ED5FE /* AuroraChordTheme.swift */; };
 		BDB87FD54A192C00330E6DA6 /* BladeSportTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C339F7941C5E76C073A50597 /* BladeSportTheme.swift */; };
+		4AB09045D91C5F17ACA432F1 /* AsukaSyncTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13B823AA884985EDDBCCE891 /* AsukaSyncTheme.swift */; };
 		2389C6B3516729BC30D748B9 /* AsukaTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED118D0E3E4391C432C5A6E8 /* AsukaTheme.swift */; };
 		D7C9BFF4A921E8EC96757DF4 /* BigFishTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECAC557239F0AB7946B6C8E3 /* BigFishTheme.swift */; };
 		C1CE6208A70195F8F7C0DBCF /* ChromaFluxTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 508F42E381F39B56A20275EB /* ChromaFluxTheme.swift */; };
@@ -129,6 +130,24 @@
 		C7441443747F15F1DDA48A5D /* UpdateNotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 905EA5CC6F584A46D8AD7419 /* UpdateNotificationManager.swift */; };
 		7E950DFF70A6D80951DBB96D /* VoiceNavigationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CE5E197139406D70E88C226 /* VoiceNavigationManager.swift */; };
 		93DA970B8EDD453989F028BA /* WhatsNewOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A406D97FDD7ECA83E8210B28 /* WhatsNewOverlayView.swift */; };
+		7B8377289722E15A518FF553 /* asukasync_stage_ae_back_hair.png in Resources */ = {isa = PBXBuildFile; fileRef = C958403922CF8EBC5D3E3B24 /* asukasync_stage_ae_back_hair.png */; };
+		3D366B31149D0B74437939A9 /* asukasync_stage_ae_body.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C35B01873E51DF479C9D2A1 /* asukasync_stage_ae_body.png */; };
+		F23726B63405B65B11803BCF /* asukasync_stage_ae_eye_ink.png in Resources */ = {isa = PBXBuildFile; fileRef = 8B4149F87C4B6F462EFCB66F /* asukasync_stage_ae_eye_ink.png */; };
+		39E4DFAF74C41ECC5909C420 /* asukasync_stage_ae_eyes.png in Resources */ = {isa = PBXBuildFile; fileRef = 325361E3B6EAA956102966BE /* asukasync_stage_ae_eyes.png */; };
+		C86B13742B44258BEB139580 /* asukasync_stage_ae_face.png in Resources */ = {isa = PBXBuildFile; fileRef = E516C4FA80319F08A948863F /* asukasync_stage_ae_face.png */; };
+		9D71BF3D4BC3809ECDFE3CDF /* asukasync_stage_ae_fringe.png in Resources */ = {isa = PBXBuildFile; fileRef = F2D0A0864F7BC485001514BE /* asukasync_stage_ae_fringe.png */; };
+		C7DF8FAFED3BC419EAAFBDC5 /* asukasync_stage_ae_instruments.png in Resources */ = {isa = PBXBuildFile; fileRef = 0480D0CDC702B3B75BF065EA /* asukasync_stage_ae_instruments.png */; };
+		58DFC5DA3C0ADEC8E271AC8C /* asukasync_stage_d.png in Resources */ = {isa = PBXBuildFile; fileRef = F16A5EA4EBCC6F5B15679C7D /* asukasync_stage_d.png */; };
+		1F75CD126924951CB3F85A7F /* asukasync_stage_s_hair.png in Resources */ = {isa = PBXBuildFile; fileRef = 7FE27C7F02A157E9F8200BA0 /* asukasync_stage_s_hair.png */; };
+		11E95C56B4748A8560EA0AF3 /* asukasync_stage_s_head.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C2536CE08F159003F459879 /* asukasync_stage_s_head.png */; };
+		B503F153281F6B47275519A5 /* asukasync_stage_s_hips.png in Resources */ = {isa = PBXBuildFile; fileRef = 51D183EF0C735B32F7B4BCAB /* asukasync_stage_s_hips.png */; };
+		E466F05914FD0CE655EFA841 /* asukasync_stage_s_left_arm.png in Resources */ = {isa = PBXBuildFile; fileRef = 95E5815893D820A94980CA17 /* asukasync_stage_s_left_arm.png */; };
+		6F589A8AE2045AF48467CA98 /* asukasync_stage_s_right_arm.png in Resources */ = {isa = PBXBuildFile; fileRef = 3B5313842868143B6F6211B0 /* asukasync_stage_s_right_arm.png */; };
+		EF4CB422E45DCA5B219597E9 /* asukasync_stage_s_torso.png in Resources */ = {isa = PBXBuildFile; fileRef = 482E2EC7B03DBAA27D7996BE /* asukasync_stage_s_torso.png */; };
+		E94C7B54671F0BC556685235 /* asukasync_stage_x1.png in Resources */ = {isa = PBXBuildFile; fileRef = 0B5E4C6F6F45C8B2321EBCFB /* asukasync_stage_x1.png */; };
+		E5B02B5DEE60A573ABCDF0F7 /* asukasync_stage_x1_head.png in Resources */ = {isa = PBXBuildFile; fileRef = 7E55FDFE2356E20418A9214B /* asukasync_stage_x1_head.png */; };
+		3245A8E6FDE4809FF9D20FF8 /* asukasync_stage_x1_jaw.png in Resources */ = {isa = PBXBuildFile; fileRef = CB253A45E2019C2FD490FCF0 /* asukasync_stage_x1_jaw.png */; };
+		317E7BAC70B7206239A0B15E /* asukasync_stage_x2.png in Resources */ = {isa = PBXBuildFile; fileRef = 5DD83A4C094E9B57FFF856B6 /* asukasync_stage_x2.png */; };
 		C2D19F13EED2D7A3447651AD /* bf2_ahoge.png in Resources */ = {isa = PBXBuildFile; fileRef = CE16B218303562246D0AB9AF /* bf2_ahoge.png */; };
 		23AAB7FBA9113C9F7C141BA4 /* bf2_body.png in Resources */ = {isa = PBXBuildFile; fileRef = 43B4C43C43E501430ED65FF4 /* bf2_body.png */; };
 		447626E4575C98E96E1CF3CF /* bf2_fin_l.png in Resources */ = {isa = PBXBuildFile; fileRef = F428EDE9F6C8A3A405FD5A04 /* bf2_fin_l.png */; };
@@ -302,6 +321,7 @@
 		8DC62A2C5B198036F9015E19 /* ApexDialTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ApexDialTheme.swift"; path = "Sources/NinebotDashCore/Themes/ApexDialTheme.swift"; sourceTree = "<group>"; };
 		C528A72D23F86217ED5ED5FE /* AuroraChordTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AuroraChordTheme.swift"; path = "Sources/NinebotDashCore/Themes/AuroraChordTheme.swift"; sourceTree = "<group>"; };
 		C339F7941C5E76C073A50597 /* BladeSportTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BladeSportTheme.swift"; path = "Sources/NinebotDashCore/Themes/BladeSportTheme.swift"; sourceTree = "<group>"; };
+		13B823AA884985EDDBCCE891 /* AsukaSyncTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AsukaSyncTheme.swift"; path = "Sources/NinebotDashCore/Themes/Community/AsukaSyncTheme.swift"; sourceTree = "<group>"; };
 		ED118D0E3E4391C432C5A6E8 /* AsukaTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AsukaTheme.swift"; path = "Sources/NinebotDashCore/Themes/Community/AsukaTheme.swift"; sourceTree = "<group>"; };
 		ECAC557239F0AB7946B6C8E3 /* BigFishTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BigFishTheme.swift"; path = "Sources/NinebotDashCore/Themes/Community/BigFishTheme.swift"; sourceTree = "<group>"; };
 		508F42E381F39B56A20275EB /* ChromaFluxTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ChromaFluxTheme.swift"; path = "Sources/NinebotDashCore/Themes/Community/ChromaFluxTheme.swift"; sourceTree = "<group>"; };
@@ -361,6 +381,24 @@
 		905EA5CC6F584A46D8AD7419 /* UpdateNotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "UpdateNotificationManager.swift"; path = "iOSApp/UpdateNotificationManager.swift"; sourceTree = "<group>"; };
 		5CE5E197139406D70E88C226 /* VoiceNavigationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VoiceNavigationManager.swift"; path = "iOSApp/VoiceNavigationManager.swift"; sourceTree = "<group>"; };
 		A406D97FDD7ECA83E8210B28 /* WhatsNewOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WhatsNewOverlayView.swift"; path = "iOSApp/WhatsNewOverlayView.swift"; sourceTree = "<group>"; };
+		C958403922CF8EBC5D3E3B24 /* asukasync_stage_ae_back_hair.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_ae_back_hair.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_ae_back_hair.png"; sourceTree = "<group>"; };
+		9C35B01873E51DF479C9D2A1 /* asukasync_stage_ae_body.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_ae_body.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_ae_body.png"; sourceTree = "<group>"; };
+		8B4149F87C4B6F462EFCB66F /* asukasync_stage_ae_eye_ink.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_ae_eye_ink.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_ae_eye_ink.png"; sourceTree = "<group>"; };
+		325361E3B6EAA956102966BE /* asukasync_stage_ae_eyes.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_ae_eyes.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_ae_eyes.png"; sourceTree = "<group>"; };
+		E516C4FA80319F08A948863F /* asukasync_stage_ae_face.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_ae_face.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_ae_face.png"; sourceTree = "<group>"; };
+		F2D0A0864F7BC485001514BE /* asukasync_stage_ae_fringe.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_ae_fringe.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_ae_fringe.png"; sourceTree = "<group>"; };
+		0480D0CDC702B3B75BF065EA /* asukasync_stage_ae_instruments.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_ae_instruments.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_ae_instruments.png"; sourceTree = "<group>"; };
+		F16A5EA4EBCC6F5B15679C7D /* asukasync_stage_d.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_d.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_d.png"; sourceTree = "<group>"; };
+		7FE27C7F02A157E9F8200BA0 /* asukasync_stage_s_hair.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_s_hair.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_s_hair.png"; sourceTree = "<group>"; };
+		9C2536CE08F159003F459879 /* asukasync_stage_s_head.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_s_head.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_s_head.png"; sourceTree = "<group>"; };
+		51D183EF0C735B32F7B4BCAB /* asukasync_stage_s_hips.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_s_hips.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_s_hips.png"; sourceTree = "<group>"; };
+		95E5815893D820A94980CA17 /* asukasync_stage_s_left_arm.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_s_left_arm.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_s_left_arm.png"; sourceTree = "<group>"; };
+		3B5313842868143B6F6211B0 /* asukasync_stage_s_right_arm.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_s_right_arm.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_s_right_arm.png"; sourceTree = "<group>"; };
+		482E2EC7B03DBAA27D7996BE /* asukasync_stage_s_torso.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_s_torso.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_s_torso.png"; sourceTree = "<group>"; };
+		0B5E4C6F6F45C8B2321EBCFB /* asukasync_stage_x1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_x1.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_x1.png"; sourceTree = "<group>"; };
+		7E55FDFE2356E20418A9214B /* asukasync_stage_x1_head.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_x1_head.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_x1_head.png"; sourceTree = "<group>"; };
+		CB253A45E2019C2FD490FCF0 /* asukasync_stage_x1_jaw.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_x1_jaw.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_x1_jaw.png"; sourceTree = "<group>"; };
+		5DD83A4C094E9B57FFF856B6 /* asukasync_stage_x2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "asukasync_stage_x2.png"; path = "Sources/NinebotDashCore/Resources/AsukaSync/asukasync_stage_x2.png"; sourceTree = "<group>"; };
 		CE16B218303562246D0AB9AF /* bf2_ahoge.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "bf2_ahoge.png"; path = "Sources/NinebotDashCore/Resources/BigFish/bf2_ahoge.png"; sourceTree = "<group>"; };
 		43B4C43C43E501430ED65FF4 /* bf2_body.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "bf2_body.png"; path = "Sources/NinebotDashCore/Resources/BigFish/bf2_body.png"; sourceTree = "<group>"; };
 		F428EDE9F6C8A3A405FD5A04 /* bf2_fin_l.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "bf2_fin_l.png"; path = "Sources/NinebotDashCore/Resources/BigFish/bf2_fin_l.png"; sourceTree = "<group>"; };
@@ -555,6 +593,7 @@
 				8DC62A2C5B198036F9015E19 /* ApexDialTheme.swift */,
 				C528A72D23F86217ED5ED5FE /* AuroraChordTheme.swift */,
 				C339F7941C5E76C073A50597 /* BladeSportTheme.swift */,
+				13B823AA884985EDDBCCE891 /* AsukaSyncTheme.swift */,
 				ED118D0E3E4391C432C5A6E8 /* AsukaTheme.swift */,
 				ECAC557239F0AB7946B6C8E3 /* BigFishTheme.swift */,
 				508F42E381F39B56A20275EB /* ChromaFluxTheme.swift */,
@@ -596,6 +635,24 @@
 				20E5D2CC035E574C1F6395BE /* WhatsNewModels.swift */,
 				E19446947D24DD771E25CD56 /* ZeehoPXCProtocol.swift */,
 				DB8E9C5E727A6F9D0700721C /* ZeehoPXCStreamer.swift */,
+				C958403922CF8EBC5D3E3B24 /* asukasync_stage_ae_back_hair.png */,
+				9C35B01873E51DF479C9D2A1 /* asukasync_stage_ae_body.png */,
+				8B4149F87C4B6F462EFCB66F /* asukasync_stage_ae_eye_ink.png */,
+				325361E3B6EAA956102966BE /* asukasync_stage_ae_eyes.png */,
+				E516C4FA80319F08A948863F /* asukasync_stage_ae_face.png */,
+				F2D0A0864F7BC485001514BE /* asukasync_stage_ae_fringe.png */,
+				0480D0CDC702B3B75BF065EA /* asukasync_stage_ae_instruments.png */,
+				F16A5EA4EBCC6F5B15679C7D /* asukasync_stage_d.png */,
+				7FE27C7F02A157E9F8200BA0 /* asukasync_stage_s_hair.png */,
+				9C2536CE08F159003F459879 /* asukasync_stage_s_head.png */,
+				51D183EF0C735B32F7B4BCAB /* asukasync_stage_s_hips.png */,
+				95E5815893D820A94980CA17 /* asukasync_stage_s_left_arm.png */,
+				3B5313842868143B6F6211B0 /* asukasync_stage_s_right_arm.png */,
+				482E2EC7B03DBAA27D7996BE /* asukasync_stage_s_torso.png */,
+				0B5E4C6F6F45C8B2321EBCFB /* asukasync_stage_x1.png */,
+				7E55FDFE2356E20418A9214B /* asukasync_stage_x1_head.png */,
+				CB253A45E2019C2FD490FCF0 /* asukasync_stage_x1_jaw.png */,
+				5DD83A4C094E9B57FFF856B6 /* asukasync_stage_x2.png */,
 				CE16B218303562246D0AB9AF /* bf2_ahoge.png */,
 				43B4C43C43E501430ED65FF4 /* bf2_body.png */,
 				F428EDE9F6C8A3A405FD5A04 /* bf2_fin_l.png */,
@@ -798,6 +855,24 @@
 			buildActionMask = 2147483647;
 			files = (
 				2CA16B31FED43AAEFC452DCE /* Assets.xcassets in Resources */,
+				7B8377289722E15A518FF553 /* asukasync_stage_ae_back_hair.png in Resources */,
+				3D366B31149D0B74437939A9 /* asukasync_stage_ae_body.png in Resources */,
+				F23726B63405B65B11803BCF /* asukasync_stage_ae_eye_ink.png in Resources */,
+				39E4DFAF74C41ECC5909C420 /* asukasync_stage_ae_eyes.png in Resources */,
+				C86B13742B44258BEB139580 /* asukasync_stage_ae_face.png in Resources */,
+				9D71BF3D4BC3809ECDFE3CDF /* asukasync_stage_ae_fringe.png in Resources */,
+				C7DF8FAFED3BC419EAAFBDC5 /* asukasync_stage_ae_instruments.png in Resources */,
+				58DFC5DA3C0ADEC8E271AC8C /* asukasync_stage_d.png in Resources */,
+				1F75CD126924951CB3F85A7F /* asukasync_stage_s_hair.png in Resources */,
+				11E95C56B4748A8560EA0AF3 /* asukasync_stage_s_head.png in Resources */,
+				B503F153281F6B47275519A5 /* asukasync_stage_s_hips.png in Resources */,
+				E466F05914FD0CE655EFA841 /* asukasync_stage_s_left_arm.png in Resources */,
+				6F589A8AE2045AF48467CA98 /* asukasync_stage_s_right_arm.png in Resources */,
+				EF4CB422E45DCA5B219597E9 /* asukasync_stage_s_torso.png in Resources */,
+				E94C7B54671F0BC556685235 /* asukasync_stage_x1.png in Resources */,
+				E5B02B5DEE60A573ABCDF0F7 /* asukasync_stage_x1_head.png in Resources */,
+				3245A8E6FDE4809FF9D20FF8 /* asukasync_stage_x1_jaw.png in Resources */,
+				317E7BAC70B7206239A0B15E /* asukasync_stage_x2.png in Resources */,
 				C2D19F13EED2D7A3447651AD /* bf2_ahoge.png in Resources */,
 				23AAB7FBA9113C9F7C141BA4 /* bf2_body.png in Resources */,
 				447626E4575C98E96E1CF3CF /* bf2_fin_l.png in Resources */,
@@ -975,6 +1050,7 @@
 				6CA53A5F777BFFDD3840E439 /* ApexDialTheme.swift in Sources */,
 				443B05DDA110D31961EA96BB /* AuroraChordTheme.swift in Sources */,
 				BDB87FD54A192C00330E6DA6 /* BladeSportTheme.swift in Sources */,
+				4AB09045D91C5F17ACA432F1 /* AsukaSyncTheme.swift in Sources */,
 				2389C6B3516729BC30D748B9 /* AsukaTheme.swift in Sources */,
 				D7C9BFF4A921E8EC96757DF4 /* BigFishTheme.swift in Sources */,
 				C1CE6208A70195F8F7C0DBCF /* ChromaFluxTheme.swift in Sources */,

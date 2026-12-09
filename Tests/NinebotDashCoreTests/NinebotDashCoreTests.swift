@@ -8068,7 +8068,7 @@ final class NinebotDashCoreTests: XCTestCase {
         XCTAssertTrue(DashboardTheme.gearShift.capabilities.requiresNinebotBLE)
         XCTAssertTrue(DashboardTheme.motoSport.capabilities.usesGear)
         XCTAssertFalse(DashboardTheme.motoSport.capabilities.requiresNinebotBLE)
-        let gearAwareThemes: Set<DashboardTheme> = [.gearShift, .motoSport, .freedom, .studio4580012345, .papaya720, .outProud]
+        let gearAwareThemes: Set<DashboardTheme> = [.gearShift, .motoSport, .freedom, .studio4580012345, .papaya720, .outProud, .asukaSync]
         for theme in gearAwareThemes {
             XCTAssertTrue(theme.capabilities.usesGear)
         }
