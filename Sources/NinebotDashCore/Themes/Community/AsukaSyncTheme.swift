@@ -1161,38 +1161,7 @@ private func asukaX1Exhale(_ c: DashCanvas, _ body: AsukaSpritePose, _ face: Asu
     }
 }
 
-private let asukaX1GazeLenses = [
-    AsukaSyncLens(x: 217.0 / 646.0, y: 307.0 / 900.0, radius: 0.010),
-    AsukaSyncLens(x: 263.1 / 646.0, y: 299.0 / 900.0, radius: 0.011)
-]
-
-private enum AsukaX1HeadAction {
-    case BOWED
-    case GAZE
-    case OVERDRIVE
-}
-
-private func asukaX1HeadAction(_ ctx: DashThemeContext) -> AsukaX1HeadAction {
-    let speed = ctx.fx.speedFrac
-    let power = ctx.fx.loadOutFrac
-    let metered = ctx.signals.hasPower
-    let braking = metered ? ctx.power.regenFrac > 0.06 : ctx.s.longitudinalG < -0.063
-    if braking || (ctx.fx.loadRegenFrac > 0.06 && ctx.fx.loadRegenFrac > power) {
-        return AsukaX1HeadAction.BOWED
-    }
-
-    let loaded = metered ? (speed >= 0.65 && power >= 0.72) : (speed >= 0.72 && power >= 0.65)
-    let gpsCruise = !metered && speed >= 0.82 && ctx.s.longitudinalG >= -0.02
-    if loaded || gpsCruise {
-        return AsukaX1HeadAction.OVERDRIVE
-    }
-    let sync = 0.14 + 0.34 * speed + 0.32 * power + 0.28 * speed * power
-    return sync >= 0.48 || power >= 0.42 ? AsukaX1HeadAction.GAZE : AsukaX1HeadAction.BOWED
-}
-
-private func asukaX1Face(_ c: DashCanvas, _ f: AsukaSyncFrame, _ body: AsukaSpritePose, _ energy: Double, _ g: AsukaStagePalette) {
-    let action = asukaX1HeadAction(f.ctx)
-    let phase = action == AsukaX1HeadAction.OVERDRIVE ? asukaX1BreathPhase(f.x1ActionAge, f.ctx.now) : 0.0
+private func asukaX1Face(_ c: DashCanvas, _ body: AsukaSpritePose, _ phase: Double, _ energy: Double, _ g: AsukaStagePalette) {
     let face = asukaX1FacePose(body, phase)
     let pose = face.head
     let release = phase - asukaX1ReleaseAt
@@ -1201,13 +1170,6 @@ private func asukaX1Face(_ c: DashCanvas, _ f: AsukaSyncFrame, _ body: AsukaSpri
         asukaX1Throat(c, pose, face.jaw)
     }
     asukaSpriteDraw(c, "asukasync_stage_x1_jaw", face.jaw)
-    if action == AsukaX1HeadAction.GAZE {
-        asukaSpriteDraw(c, "asukasync_stage_x1_head_gaze", pose)
-        for lens in asukaX1GazeLenses {
-            asukaSpriteGlow(c, pose, lens.x * pose.w, lens.y * pose.h, lens.radius * pose.h * 1.32, g.danger, 0.34 + 0.23 * energy)
-        }
-        return
-    }
     asukaX1Exhale(c, body, face, release)
 
     let focus = smoothstep((phase - 0.50) / 1.51) * (1.0 - smoothstep((release - 0.04) / 0.77))
@@ -1265,7 +1227,7 @@ private func asukaSyncMech(_ c: DashCanvas, _ f: AsukaSyncFrame, _ g: AsukaStage
     c.clearShadow()
     let pulse = energy * (0.73 + 0.15 * dSin(t * (beast ? 6.2 : 4.2)))
     if !beast {
-        asukaX1Face(c, f, pose, energy, g)
+        asukaX1Face(c, pose, asukaX1BreathPhase(f.x1ActionAge, t), energy, g)
         asukaSyncWeaponLight(c, pose, false, pulse)
         return
     }

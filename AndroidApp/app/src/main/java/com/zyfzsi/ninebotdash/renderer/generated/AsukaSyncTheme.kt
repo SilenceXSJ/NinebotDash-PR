@@ -1030,33 +1030,7 @@ private fun asukaX1Exhale(c: DashCanvas, body: AsukaSpritePose, face: AsukaX1Fac
     }
 }
 
-private val asukaX1GazeLenses = listOf(AsukaSyncLens(x = 217.0 / 646.0, y = 307.0 / 900.0, radius = 0.010), AsukaSyncLens(x = 263.1 / 646.0, y = 299.0 / 900.0, radius = 0.011))
-
-private enum class AsukaX1HeadAction {
-    BOWED, GAZE, OVERDRIVE
-}
-
-private fun asukaX1HeadAction(ctx: DashThemeContext): AsukaX1HeadAction {
-    val speed = ctx.fx.speedFrac
-    val power = ctx.fx.loadOutFrac
-    val metered = ctx.signals.hasPower
-    val braking = if (metered) ctx.power.regenFrac > 0.06 else ctx.s.longitudinalG < -0.063
-    if (braking || (ctx.fx.loadRegenFrac > 0.06 && ctx.fx.loadRegenFrac > power)) {
-        return AsukaX1HeadAction.BOWED
-    }
-
-    val loaded = if (metered) (speed >= 0.65 && power >= 0.72) else (speed >= 0.72 && power >= 0.65)
-    val gpsCruise = !metered && speed >= 0.82 && ctx.s.longitudinalG >= -0.02
-    if (loaded || gpsCruise) {
-        return AsukaX1HeadAction.OVERDRIVE
-    }
-    val sync = 0.14 + 0.34 * speed + 0.32 * power + 0.28 * speed * power
-    return if (sync >= 0.48 || power >= 0.42) AsukaX1HeadAction.GAZE else AsukaX1HeadAction.BOWED
-}
-
-private fun asukaX1Face(c: DashCanvas, f: AsukaSyncFrame, body: AsukaSpritePose, energy: Double, g: AsukaStagePalette) {
-    val action = asukaX1HeadAction(f.ctx)
-    val phase = if (action == AsukaX1HeadAction.OVERDRIVE) asukaX1BreathPhase(f.x1ActionAge, f.ctx.now) else 0.0
+private fun asukaX1Face(c: DashCanvas, body: AsukaSpritePose, phase: Double, energy: Double, g: AsukaStagePalette) {
     val face = asukaX1FacePose(body, phase)
     val pose = face.head
     val release = phase - asukaX1ReleaseAt
@@ -1065,13 +1039,6 @@ private fun asukaX1Face(c: DashCanvas, f: AsukaSyncFrame, body: AsukaSpritePose,
         asukaX1Throat(c, pose, face.jaw)
     }
     asukaSpriteDraw(c, "asukasync_stage_x1_jaw", face.jaw)
-    if (action == AsukaX1HeadAction.GAZE) {
-        asukaSpriteDraw(c, "asukasync_stage_x1_head_gaze", pose)
-        for (lens in asukaX1GazeLenses) {
-            asukaSpriteGlow(c, pose, lens.x * pose.w, lens.y * pose.h, lens.radius * pose.h * 1.32, g.danger, 0.34 + 0.23 * energy)
-        }
-        return
-    }
     asukaX1Exhale(c, body, face, release)
 
     val focus = smoothstep((phase - 0.50) / 1.51) * (1.0 - smoothstep((release - 0.04) / 0.77))
@@ -1129,7 +1096,7 @@ private fun asukaSyncMech(c: DashCanvas, f: AsukaSyncFrame, g: AsukaStagePalette
     c.clearShadow()
     val pulse = energy * (0.73 + 0.15 * dSin(t * (if (beast) 6.2 else 4.2)))
     if (!beast) {
-        asukaX1Face(c, f, pose, energy, g)
+        asukaX1Face(c, pose, asukaX1BreathPhase(f.x1ActionAge, t), energy, g)
         asukaSyncWeaponLight(c, pose, false, pulse)
         return
     }
